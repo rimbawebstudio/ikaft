@@ -953,5 +953,50 @@
 
     document.addEventListener('DOMContentLoaded', initAssetsGallery);
   </script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const svg = document.querySelector('svg[viewBox="0 0 400 280"]');
+    if (!svg || svg.querySelector('#fuji-gijinkoku')) return;
+
+    const ns = 'http://www.w3.org/2000/svg';
+    const g = document.createElementNS(ns, 'g');
+    g.setAttribute('id', 'fuji-gijinkoku');
+    g.setAttribute('transform', 'translate(200, 198)');
+
+    const box = document.createElementNS(ns, 'rect');
+    box.setAttribute('x', '-74');
+    box.setAttribute('y', '-24');
+    box.setAttribute('width', '148');
+    box.setAttribute('height', '46');
+    box.setAttribute('rx', '12');
+    box.setAttribute('fill', '#111827');
+    box.setAttribute('fill-opacity', '0.88');
+    box.setAttribute('stroke', '#FB923C');
+    box.setAttribute('stroke-width', '1.8');
+
+    const kanji = document.createElementNS(ns, 'text');
+    kanji.setAttribute('x', '0');
+    kanji.setAttribute('y', '-2');
+    kanji.setAttribute('text-anchor', 'middle');
+    kanji.setAttribute('fill', '#FB923C');
+    kanji.setAttribute('font-size', '18');
+    kanji.setAttribute('font-weight', '800');
+    kanji.setAttribute('letter-spacing', '4');
+    kanji.textContent = '技人国';
+
+    const label = document.createElementNS(ns, 'text');
+    label.setAttribute('x', '0');
+    label.setAttribute('y', '14');
+    label.setAttribute('text-anchor', 'middle');
+    label.setAttribute('fill', '#FFFFFF');
+    label.setAttribute('font-size', '8.5');
+    label.setAttribute('font-weight', '700');
+    label.setAttribute('letter-spacing', '2.2');
+    label.textContent = 'GIJINKOKU';
+
+    g.append(box, kanji, label);
+    svg.appendChild(g);
+  });
+</script>
 </body>
 </html>
