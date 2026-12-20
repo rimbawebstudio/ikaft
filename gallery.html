@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galeri Foto — Japan Camp IKAFT USK</title>
+  <meta name="description" content="Galeri dokumentasi kegiatan Japan Camp IKAFT USK dari folder assets/." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            uskOrange: '#F97316',
+            uskOrangeDark: '#EA580C',
+            uskDark: '#111827',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
+</head>
+<body class="bg-white text-gray-900 antialiased pb-16 sm:pb-0">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-50 bg-uskDark/95 backdrop-blur border-b border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-uskOrange flex items-center justify-center font-extrabold text-uskDark text-xs tracking-tight border-2 border-orange-300">
+          IKAFT
+        </div>
+        <div class="leading-tight">
+          <div class="text-white font-extrabold text-sm sm:text-base tracking-tight">Japan Camp IKAFT USK</div>
+          <div class="text-orange-400 text-[11px] font-medium">DPP IKAFT USK • Galeri Foto</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-200">
+        <a href="index.html#tentang" class="hover:text-orange-400 transition">Tentang</a>
+        <a href="index.html#sektor-visa" class="hover:text-orange-400 transition">Sektor &amp; Visa</a>
+        <a href="index.html#lokasi" class="hover:text-orange-400 transition">Lokasi</a>
+        <a href="index.html#alumni" class="hover:text-orange-400 transition">Alumni &amp; JCA</a>
+        <a href="#galeri" class="text-orange-400 font-semibold">Galeri</a>
+        <a href="index.html#kontak" class="hover:text-orange-400 transition">Kontak</a>
+      </nav>
+
+      <a href="index.html"
+         class="bg-uskOrange hover:bg-uskOrangeDark text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-lg transition shadow-sm">
+        Beranda
+      </a>
+    </div>
+  </header>
+
+  <!-- GALLERY FOTO: VIEWER + TOMBOL KIRI/KANAN + LIST SEMUA FOTO DI /assets/ -->
+  <section id="galeri" class="py-16 pb-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+        <div>
+          <span class="text-uskOrange font-bold text-xs uppercase tracking-widest">Dokumentasi Kegiatan</span>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-uskDark mt-1">Galeri Foto Japan Camp IKAFT USK</h1>
+          <p class="text-sm text-gray-600 mt-1">Klik foto pada daftar di bawah untuk menampilkannya di area viewer, atau gunakan tombol kiri &amp; kanan.</p>
+        </div>
+        <div id="gallery-counter" class="text-xs font-bold text-orange-900 bg-orange-100 border border-orange-300 px-3 py-1.5 rounded-full self-start sm:self-auto">
+          0 / 0 Foto
+        </div>
+      </div>
+
+      <!-- AREA VIEWER FOTO -->
+      <div class="bg-uskDark rounded-3xl p-3 sm:p-5 shadow-lg border border-gray-800 mb-6">
+        <div class="relative aspect-[16/9] max-h-[540px] w-full rounded-2xl overflow-hidden bg-gray-950 flex items-center justify-center">
+          <img id="viewer-img" src="" alt="Foto terpilih" class="w-full h-full object-contain hidden" />
+          <div id="viewer-placeholder" class="text-center px-6 py-10 text-gray-400 text-sm">
+            Memuat foto dari <code class="text-orange-400">assets/</code>...
+          </div>
+
+          <!-- TOMBOL KIRI -->
+          <button type="button" onclick="prevPhoto()" aria-label="Foto sebelumnya"
+                  class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/65 hover:bg-uskOrange text-white hover:text-uskDark flex items-center justify-center transition shadow-md">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+            </svg>
+          </button>
+
+          <!-- TOMBOL KANAN -->
+          <button type="button" onclick="nextPhoto()" aria-label="Foto berikutnya"
+                  class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/65 hover:bg-uskOrange text-white hover:text-uskDark flex items-center justify-center transition shadow-md">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-2 pt-3 text-xs text-gray-300">
+          <div id="viewer-caption" class="font-semibold text-white truncate">—</div>
+          <div id="viewer-filename" class="text-gray-400 truncate">assets/</div>
+        </div>
+      </div>
+
+      <!-- LIST SEMUA FOTO DI /assets/ -->
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-4 sm:p-5">
+        <div class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-3">Daftar Foto (/assets/)</div>
+        <div id="assets-gallery-list" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3"></div>
+        <p id="assets-gallery-empty" class="hidden text-center text-sm text-gray-500 py-6">
+          Belum ada foto berurutan (<code class="font-semibold">foto-1.jpg</code> dst., maks. 50) di folder <code class="font-semibold">assets/</code>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-uskDark text-gray-400 py-10 border-t border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-left">
+        <div class="text-white font-extrabold text-base">Japan Camp IKAFT USK</div>
+        <div class="text-xs mt-1">DPP IKAFT USK — Jl. Tengku Dianjong No. 1, Gampong Jawa, Kec. Kuta Raja, Kota Banda Aceh, Aceh</div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 text-xs">
+        <a href="index.html" class="hover:text-orange-400 transition">Beranda</a>
+        <a href="https://www.instagram.com/ikaftuskjapancamp/" target="_blank" rel="noopener noreferrer" class="hover:text-orange-400 transition">@ikaftuskjapancamp</a>
+        <a href="https://web.facebook.com/profile.php?id=61597671187652" target="_blank" rel="noopener noreferrer" class="hover:text-orange-400 transition">Facebook</a>
+        <a href="https://www.youtube.com/@IKAFT-USKJapanCamp" target="_blank" rel="noopener noreferrer" class="hover:text-orange-400 transition">@IKAFT-USKJapanCamp</a>
+      </div>
+    </div>
+    <div class="text-center text-xs text-gray-500 mt-6">
+      &copy; 2026–2027 DPP IKAFT USK. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP CTA (RIGHT) -->
+  <a href="https://wa.me/6282294240255?text=Halo%20Admin%20Japan%20Camp%20IKAFT%20USK%2C%20saya%20ingin%20konsultasi%20pendaftaran%202027." target="_blank" rel="noopener noreferrer"
+     aria-label="Chat WhatsApp Pendaftaran"
+     class="fixed bottom-4 right-4 z-50 flex items-center gap-2 bg-uskOrange hover:bg-uskOrangeDark text-white font-bold text-sm px-4 py-3 rounded-full shadow-xl transition">
+    <span>Daftar WA</span>
+  </a>
+
+  <script>
+    const ASSETS_BASE_PATH = 'assets/';
+    const ASSETS_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG', 'WEBP'];
+    const ASSETS_MAX_SCAN = 50;
+    const ASSETS_MISS_STREAK_LIMIT = 5;
+
+    let galleryItems = [];
+    let activeIndex = 0;
+
+    function probeImage(src) {
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => resolve(true);
+        img.onerror = () => resolve(false);
+        img.src = src;
+      });
+    }
+
+    async function resolvePhotoAtIndex(num) {
+      for (const ext of ASSETS_EXTENSIONS) {
+        const file = `foto-${num}.${ext}`;
+        const src = ASSETS_BASE_PATH + encodeURI(file);
+        if (await probeImage(src)) {
+          return { file, caption: `Foto ${num}` };
+        }
+      }
+      return null;
+    }
+
+    function updateViewer() {
+      const imgEl = document.getElementById('viewer-img');
+      const placeholderEl = document.getElementById('viewer-placeholder');
+      const captionEl = document.getElementById('viewer-caption');
+      const fileEl = document.getElementById('viewer-filename');
+      const counterEl = document.getElementById('gallery-counter');
+
+      if (!galleryItems.length) {
+        imgEl.classList.add('hidden');
+        placeholderEl.classList.remove('hidden');
+        placeholderEl.textContent = 'Belum ada foto (foto-1.jpg s/d foto-50.jpg) di folder assets/.';
+        captionEl.textContent = '—';
+        fileEl.textContent = 'assets/';
+        counterEl.textContent = '0 / 0 Foto';
+        return;
+      }
+
+      if (activeIndex < 0) activeIndex = galleryItems.length - 1;
+      if (activeIndex >= galleryItems.length) activeIndex = 0;
+
+      const current = galleryItems[activeIndex];
+      const src = ASSETS_BASE_PATH + encodeURI(current.file);
+
+      imgEl.src = src;
+      imgEl.alt = current.caption || current.file;
+      imgEl.classList.remove('hidden');
+      placeholderEl.classList.add('hidden');
+
+      captionEl.textContent = current.caption || current.file;
+      fileEl.textContent = ASSETS_BASE_PATH + current.file;
+      counterEl.textContent = `${activeIndex + 1} / ${galleryItems.length} Foto`;
+
+      document.querySelectorAll('[data-gallery-thumb]').forEach((btn, idx) => {
+        const isActive = idx === activeIndex;
+        btn.classList.toggle('ring-2', isActive);
+        btn.classList.toggle('ring-uskOrange', isActive);
+        btn.classList.toggle('border-uskOrange', isActive);
+        btn.classList.toggle('bg-orange-50', isActive);
+      });
+    }
+
+    function selectPhoto(index) {
+      activeIndex = index;
+      updateViewer();
+    }
+
+    function prevPhoto() {
+      if (!galleryItems.length) return;
+      activeIndex = (activeIndex - 1 + galleryItems.length) % galleryItems.length;
+      updateViewer();
+    }
+
+    function nextPhoto() {
+      if (!galleryItems.length) return;
+      activeIndex = (activeIndex + 1) % galleryItems.length;
+      updateViewer();
+    }
+
+    function renderGalleryList() {
+      const listEl = document.getElementById('assets-gallery-list');
+      const emptyEl = document.getElementById('assets-gallery-empty');
+      listEl.innerHTML = '';
+
+      if (!galleryItems.length) {
+        emptyEl.classList.remove('hidden');
+        updateViewer();
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+
+      galleryItems.forEach((item, index) => {
+        const src = ASSETS_BASE_PATH + encodeURI(item.file);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('data-gallery-thumb', 'true');
+        btn.className = 'group relative aspect-[4/3] rounded-xl overflow-hidden border border-gray-200 bg-white text-left transition focus:outline-none';
+
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = item.caption || item.file;
+        img.loading = 'lazy';
+        img.className = 'w-full h-full object-cover group-hover:scale-105 transition duration-200';
+
+        const label = document.createElement('div');
+        label.className = 'absolute inset-x-0 bottom-0 bg-black/75 text-white text-[10px] px-2 py-1 truncate';
+        label.textContent = `${index + 1}. ${item.file}`;
+
+        btn.addEventListener('click', () => selectPhoto(index));
+        btn.appendChild(img);
+        btn.appendChild(label);
+        listEl.appendChild(btn);
+      });
+
+      updateViewer();
+    }
+
+    async function initAssetsGallery() {
+      const found = [];
+      let missStreak = 0;
+
+      for (let i = 1; i <= ASSETS_MAX_SCAN; i++) {
+        const item = await resolvePhotoAtIndex(i);
+        if (item) {
+          found.push(item);
+          missStreak = 0;
+        } else {
+          missStreak += 1;
+          if (missStreak >= ASSETS_MISS_STREAK_LIMIT) break;
+        }
+      }
+
+      galleryItems = found;
+      activeIndex = 0;
+      renderGalleryList();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const galeriSection = document.getElementById('galeri');
+      if (!galeriSection) return;
+      const rect = galeriSection.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        if (e.key === 'ArrowLeft') prevPhoto();
+        if (e.key === 'ArrowRight') nextPhoto();
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', initAssetsGallery);
+  </script>
+</body>
+</html>
